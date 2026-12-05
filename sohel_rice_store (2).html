@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sohel Rice Store</title>
+<style>
+:root{--green:#176b45;--dark:#123b2a;--cream:#f7f5ed;--gold:#e7b84b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:var(--cream);color:#183328}
+header{background:linear-gradient(120deg,#0f4b32,#238255);color:white;padding:22px 16px}
+.wrap{max-width:1050px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(25px,5vw,38px)}.sub{opacity:.9;margin:5px 0 0}
+button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#e8f1eb;color:var(--dark)}button.danger{background:#a83d36}
+main{padding:20px 14px}.hero{background:white;border-radius:18px;padding:20px;margin:0 0 18px;box-shadow:0 5px 22px #163b2510}
+.hero h2{margin:0 0 8px;color:var(--dark)}.muted{color:#617267;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.card{background:white;border-radius:16px;padding:16px;box-shadow:0 4px 18px #163b2510}
+.riceicon{font-size:38px;background:#f6f0dc;border-radius:12px;padding:12px;text-align:center}
+.card h3{margin:10px 0 4px}.price{font-size:20px;color:var(--green);font-weight:800}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8ce;border-radius:9px;font:inherit;background:white;margin:5px 0 12px}
+label{font-size:14px;font-weight:700}.panel{background:white;border-radius:16px;padding:18px;margin-top:18px}
+.hidden{display:none!important}.qty{width:75px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+footer{text-align:center;padding:25px;color:#607267;font-size:13px}
+.tag{background:#e5f3e9;color:#176b45;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700}
+hr{border:0;border-top:1px solid #e5ebe6;margin:16px 0}
+.orderitem{padding:8px 0;border-bottom:1px solid #edf0ed}
+@media(max-width:520px){.top{align-items:flex-start}.top button{width:100%}.hero{padding:16px}}
+</style></head>
+<body>
+<header><div class="wrap top"><div><h1>🌾 Sohel Rice Store</h1><p class="sub">ভালো চাল, সঠিক দাম — ঘরে বসেই অর্ডার করুন</p></div><button class="secondary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">চাল দেখুন</button></div></header>
+<main class="wrap">
+<section class="hero"><div class="row"><div><h2>অনলাইনে চাল বুকিং করুন</h2><div class="muted">ডেলিভারি এলাকা: West Bengal · UPI ও Cash on Delivery</div></div><span class="tag">WhatsApp: 8145790320</span></div></section>
+<div class="row"><h2>আমাদের চাল</h2><span class="muted">পরিমাণ কেজিতে দিন</span></div>
+<section id="products" class="grid"></section>
+<section class="panel"><h2>🛒 আপনার অর্ডার</h2><div id="cart">এখনও কোনো চাল যোগ করা হয়নি।</div><div class="row"><strong>মোট: ₹<span id="total">0</span></strong><button onclick="checkout()">অর্ডার করতে এগিয়ে যান</button></div></section>
+<section id="checkout" class="panel hidden"><h2>কাস্টমারের তথ্য</h2>
+<form id="orderForm">
+<label>আপনার নাম</label><input id="custName" required placeholder="পুরো নাম">
+<label>মোবাইল নম্বর</label><input id="custPhone" required inputmode="numeric" pattern="[0-9]{10}" placeholder="১০ সংখ্যার মোবাইল নম্বর">
+<label>বাড়ির ঠিকানা</label><textarea id="custAddress" required rows="3" placeholder="গ্রাম/পাড়া, পোস্ট, থানা, জেলা, পিনকোড"></textarea>
+<label>পেমেন্ট পদ্ধতি</label><select id="payment" onchange="toggleUpi()"><option value="Cash on Delivery">Cash on Delivery</option><option value="UPI">UPI Online Payment</option></select>
+<div id="upiBox" class="card hidden"><strong>UPI পেমেন্ট</strong><p>UPI ID: <b>sohelaktarchowdhury@oksbi</b></p><p>পেমেন্টের পর WhatsApp-এ অর্ডার পাঠান।</p><button type="button" onclick="payUpi()">UPI অ্যাপে পেমেন্ট করুন</button><p class="muted">পেমেন্ট সম্পন্ন হলে আপনার UPI অ্যাপের রসিদ দেখে রাখুন। এই সাইট নিজে থেকে পেমেন্ট যাচাই করতে পারে না।</p></div>
+<label>অতিরিক্ত কথা (ঐচ্ছিক)</label><textarea id="notes" rows="2" placeholder="ডেলিভারির বিষয়ে কিছু জানাতে চাইলে লিখুন"></textarea>
+<button type="submit">WhatsApp-এ অর্ডার পাঠান</button> <button type="button" class="secondary" onclick="document.getElementById('checkout').classList.add('hidden')">বন্ধ করুন</button>
+<p class="muted">অর্ডার WhatsApp-এ পাঠানো হবে। UPI পেমেন্টের পর পেমেন্ট রসিদ দোকানদারকে দেখান।</p>
+</form></section>
+<section class="panel"><div class="row"><h2>দোকানদারের Admin Panel</h2><button class="secondary" onclick="adminLogin()">Admin খুলুন</button></div>
+<div id="admin" class="hidden"><p class="muted">এখান থেকে চালের নাম, দাম ও বিবরণ বদলাতে পারবেন। ডিফল্ট PIN: 1234 — প্রথমবার খুলেই বদলে নিন (এই ডেমোতে PIN নিরাপদ সার্ভার-সুরক্ষিত নয়)।</p>
+<label>চালের নাম</label><input id="riceName" placeholder="যেমন: মিনিকেট চাল">
+<label>প্রতি কেজির দাম (₹)</label><input id="ricePrice" type="number" min="1" placeholder="যেমন: 55">
+<label>বিবরণ</label><input id="riceDesc" placeholder="যেমন: ভালো মানের চাল">
+<div class="actions"><button onclick="addRice()">নতুন চাল যোগ করুন</button><button class="secondary" onclick="changePin()">Admin PIN বদলান</button></div><div id="adminList"></div>
+</div></section>
+</main><footer>© Sohel Rice Store · WhatsApp: 8145790320</footer>
+<script>
+const defaultRice=[{id:1,name:"সাধারণ চাল",price:40,desc:"প্রতিদিনের ব্যবহারের চাল"},{id:2,name:"মিনিকেট চাল",price:55,desc:"নরম ও সুস্বাদু চাল"},{id:3,name:"বাসমতি চাল",price:100,desc:"সুগন্ধি লম্বা দানার চাল"}];
+let rice=JSON.parse(localStorage.getItem("srs_rice")||"null")||defaultRice,cart={};
+const save=()=>localStorage.setItem("srs_rice",JSON.stringify(rice));
+function render(){document.getElementById("products").innerHTML=rice.map(r=>`<article class="card"><div class="riceicon">🌾</div><h3>${esc(r.name)}</h3><div class="muted">${esc(r.desc||"")}</div><p class="price">₹${r.price} <small class="muted">/ কেজি</small></p><div class="row"><input class="qty" id="q${r.id}" type="number" min="0.5" step="0.5" value="1" aria-label="কেজি"><button onclick="addCart(${r.id})">কার্টে যোগ</button></div></article>`).join("");renderCart();renderAdmin()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addCart(id){let q=Number(document.getElementById("q"+id).value);if(q<=0)return;cart[id]=(cart[id]||0)+q;renderCart()}
+function renderCart(){let rows=Object.entries(cart).filter(([id,q])=>q>0);let total=0;document.getElementById("cart").innerHTML=rows.length?rows.map(([id,q])=>{let r=rice.find(x=>x.id==id);if(!r)return "";total+=r.price*q;return `<div class="orderitem row"><span>${esc(r.name)} — ${q} কেজি</span><strong>₹${(r.price*q).toFixed(2)}</strong><button class="danger" onclick="delete cart[${id}];renderCart()">বাদ দিন</button></div>`}).join(""):"এখনও কোনো চাল যোগ করা হয়নি।";document.getElementById("total").textContent=total.toFixed(2)}
+function cartTotal(){return Object.entries(cart).reduce((s,[id,q])=>s+(rice.find(r=>r.id==id)?.price||0)*q,0)}
+function toggleUpi(){document.getElementById("upiBox").classList.toggle("hidden",document.getElementById("payment").value!=="UPI")}
+function payUpi(){let amount=cartTotal().toFixed(2);let uri="upi://pay?pa=sohelaktarchowdhury%40oksbi&pn=Sohel%20Rice%20Store&am="+amount+"&cu=INR&tn=Rice%20order";window.location.href=uri}
+function checkout(){if(!Object.keys(cart).length){alert("আগে কার্টে চাল যোগ করুন।");return}document.getElementById("checkout").classList.remove("hidden");document.getElementById("checkout").scrollIntoView({behavior:"smooth"})}
+document.getElementById("orderForm").addEventListener("submit",e=>{e.preventDefault();let name=custName.value,phone=custPhone.value,address=custAddress.value,payment=document.getElementById("payment").value,notes=document.getElementById("notes").value;let lines=Object.entries(cart).map(([id,q])=>{let r=rice.find(x=>x.id==id);return r?`${r.name}: ${q} কেজি × ₹${r.price} = ₹${(q*r.price).toFixed(2)}`:""}).filter(Boolean);let sum=Object.entries(cart).reduce((s,[id,q])=>s+(rice.find(r=>r.id==id)?.price||0)*q,0);let msg=`নতুন অর্ডার - Sohel Rice Store%0Aনাম: ${encodeURIComponent(name)}%0Aমোবাইল: ${encodeURIComponent(phone)}%0Aঠিকানা: ${encodeURIComponent(address)}%0A%0A${encodeURIComponent(lines.join("\n"))}%0Aমোট: ₹${sum.toFixed(2)}%0Aপেমেন্ট: ${encodeURIComponent(payment)}%0Aনোট: ${encodeURIComponent(notes)}`;window.open("https://wa.me/918145790320?text="+msg,"_blank")});
+function adminLogin(){let pin=prompt("Admin PIN দিন");if(pin!==(localStorage.getItem("srs_pin")||"1234")){alert("ভুল PIN");return}document.getElementById("admin").classList.toggle("hidden");renderAdmin()}
+function addRice(){let name=document.getElementById("riceName").value.trim(),price=Number(document.getElementById("ricePrice").value),desc=document.getElementById("riceDesc").value.trim();if(!name||price<=0){alert("চালের নাম ও সঠিক দাম লিখুন");return}rice.push({id:Date.now(),name,price,desc});save();render();riceName.value="";ricePrice.value="";riceDesc.value=""}
+function renderAdmin(){let el=document.getElementById("adminList");if(!el)return;el.innerHTML=rice.map(r=>`<div class="orderitem"><strong>${esc(r.name)}</strong> — ₹${r.price}/কেজি <div class="actions"><button class="secondary" onclick="editRice(${r.id})">নাম/দাম বদলান</button><button class="danger" onclick="removeRice(${r.id})">মুছুন</button></div></div>`).join("")}
+function editRice(id){let r=rice.find(x=>x.id===id);let n=prompt("নতুন নাম",r.name);if(n===null)return;let p=Number(prompt("নতুন প্রতি কেজির দাম",r.price));if(!n.trim()||p<=0)return;r.name=n.trim();r.price=p;save();render()}
+function removeRice(id){if(confirm("এই চালটি মুছবেন?")){rice=rice.filter(r=>r.id!==id);delete cart[id];save();render()}}
+function changePin(){let p=prompt("নতুন PIN (কমপক্ষে 4 অক্ষর)");if(p&&p.length>=4){localStorage.setItem("srs_pin",p);alert("এই ব্রাউজারে PIN বদলানো হয়েছে")}}
+render();
+</script></body></html>
